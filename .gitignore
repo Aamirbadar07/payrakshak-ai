@@ -12,3 +12,6 @@ test-results/
 web/src/weights.json
 web/tests/parity.json
 web/worker/index.js
+
+# Generated static site for GitHub Pages
+site/

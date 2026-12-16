@@ -35,7 +35,13 @@ jobs:
           python web/scripts/export-model.py
           npm --prefix web run build
           npm --prefix web test
+      - name: Build and check the static Pages bundle
+        run: |
+          npm --prefix web run pages
+          node --test web/tests/pages.test.mjs
       - name: Install Chromium
         run: python -m playwright install --with-deps chromium
       - name: Test desktop and mobile browser flows
         run: python qa/browser_smoke.py
+      - name: Test the static Pages build in a browser
+        run: python qa/pages_smoke.py
