@@ -26,7 +26,11 @@ from intent_model import CONTEXT, INTENT, analyze
 
 ROOT = Path(__file__).resolve().parent
 LEVELS = ("STOP & VERIFY", "REVIEW REQUIRED", "NO MISMATCH FOUND")
-SETS = {"challenge": "data/scenario_challenge.json", "holdout": "data/scenario_holdout.json"}
+SETS = {
+    "challenge": "data/scenario_challenge.json",
+    "holdout": "data/scenario_holdout.json",
+    "hindi probe": "data/scenario_hindi_probe.json",
+}
 
 
 def canonical(text: str) -> str:

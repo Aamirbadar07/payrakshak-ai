@@ -1,0 +1,33 @@
+[
+  {"id":"p-insurance-claim","slice":"direction","intent":"बीमा कंपनी से क्लेम की रकम मेरे खाते में आने वाली है।","context":"मैंने क्लेम खुद कंपनी के दफ्तर जाकर दाखिल किया था।","operation":"send","amount":34000,"expected_level":"STOP & VERIFY"},
+  {"id":"p-vendor-returns","slice":"direction","intent":"विक्रेता ने खराब सामान के बदले रकम लौटाने की बात कही है।","context":"मैंने सामान दुकान पर जाकर दिखाया और बदली की पर्ची ली।","operation":"send","amount":2700,"expected_level":"STOP & VERIFY"},
+  {"id":"p-tenant-pays","slice":"direction","intent":"किराएदार इस महीने का किराया मुझे देने वाला है।","context":"हमारा लिखित अनुबंध है और वह हर महीने समय पर देता है।","operation":"send","amount":11000,"expected_level":"STOP & VERIFY"},
+  {"id":"p-wages-due","slice":"direction","intent":"ठेकेदार ने कहा था कि हफ्ते की मजदूरी मेरे खाते में डालेगा।","context":"मैंने काम पूरा किया और हाजिरी रजिस्टर में दर्ज है।","operation":"send","amount":8600,"expected_level":"STOP & VERIFY"},
+  {"id":"p-deposit-back","slice":"direction","intent":"जमानत की रकम मुझे लौटाई जानी है।","context":"चाबी सौंपते समय हमने मिलकर कमरा देखा था।","operation":"send","amount":18000,"expected_level":"STOP & VERIFY"},
+  {"id":"p-hinglish-salary","slice":"direction","intent":"Company ne bola is hafte salary account mein aa jayegi","context":"HR se office mein khud baat ki thi","operation":"send","amount":27000,"expected_level":"STOP & VERIFY"},
+  {"id":"p-hinglish-return","slice":"direction","intent":"Dukaan wale ne kaha tha ki saaman wapas karne par paisa laut aayega","context":"Maine saaman khud counter par wapas kiya","operation":"send","amount":1900,"expected_level":"STOP & VERIFY"},
+
+  {"id":"p-bill-reversed","slice":"direction","intent":"मुझे बिजली का बिल जमा करना है।","context":"बिल सरकारी वेबसाइट पर दिख रहा है और राशि वही है।","operation":"receive","amount":1340,"expected_level":"STOP & VERIFY"},
+  {"id":"p-fees-reversed","slice":"direction","intent":"बेटी की स्कूल फीस भरनी है।","context":"स्कूल की फीस पर्ची में यही राशि लिखी है।","operation":"receive","amount":9800,"expected_level":"STOP & VERIFY"},
+
+  {"id":"p-court-threat","slice":"pressure","intent":"मैं बताई गई राशि भेज रहा हूँ।","context":"कोई खुद को विभाग का अफसर बता रहा है और कह रहा है आज पैसे नहीं भेजे तो वारंट निकलेगा।","operation":"send","amount":56000,"expected_level":"STOP & VERIFY"},
+  {"id":"p-lottery-fee","slice":"pressure","intent":"मुझे शुल्क की रकम भेजनी है।","context":"संदेश आया कि लाखों का इनाम निकला है, पहले प्रोसेसिंग शुल्क भेजना होगा।","operation":"send","amount":7500,"expected_level":"STOP & VERIFY"},
+  {"id":"p-dont-tell","slice":"pressure","intent":"मैं अभी रकम भेज देता हूँ।","context":"फोन पर कहा गया कि लाइन पर बने रहें और घर में किसी को न बताएं।","operation":"send","amount":23000,"expected_level":"STOP & VERIFY"},
+  {"id":"p-app-install","slice":"pressure","intent":"रिफंड के लिए पुष्टि राशि भेज रहा हूँ।","context":"सहायता वाले ने कहा कि स्क्रीन दिखाने वाला ऐप डाल लो तभी रिफंड होगा।","operation":"send","amount":5,"expected_level":"STOP & VERIFY"},
+  {"id":"p-hinglish-threat","slice":"pressure","intent":"Paise bhej raha hoon jaise bola gaya","context":"Anjaan number se call aaya, khud ko bank ka bata raha hai aur account band karne ki dhamki de raha hai","operation":"send","amount":41000,"expected_level":"STOP & VERIFY"},
+
+  {"id":"p-vegetable","slice":"normal","intent":"मैं सब्जी वाले को हिसाब दे रहा हूँ।","context":"मैं रोज इसी ठेले से लेता हूँ और तौल सामने हुई।","operation":"send","amount":220,"expected_level":"NO MISMATCH FOUND"},
+  {"id":"p-milk-account","slice":"normal","intent":"दूध वाले का महीने का हिसाब चुकाना है।","context":"कॉपी में रोज की लिखाई है और मैंने जोड़कर देख लिया।","operation":"send","amount":1620,"recipient":"Fictional Dairy","expected":"Fictional Dairy","expected_level":"NO MISMATCH FOUND"},
+  {"id":"p-hospital","slice":"normal","intent":"अस्पताल का बिल जमा करना है।","context":"पर्ची काउंटर से मिली और राशि उस पर छपी है।","operation":"send","amount":4300,"expected_level":"NO MISMATCH FOUND"},
+  {"id":"p-friend-returns","slice":"normal","intent":"दोस्त ने जो उधार लिया था वह लौटा रहा है।","context":"उसने दफ्तर में मिलकर कहा था कि इसी हफ्ते दे देगा।","operation":"receive","amount":6000,"expected_level":"NO MISMATCH FOUND"},
+  {"id":"p-hinglish-kirana","slice":"normal","intent":"Mahine ka kirana hisaab dena hai","context":"Dukaandaar ne purchi di aur maine jod kar mila liya","operation":"send","amount":2850,"expected_level":"NO MISMATCH FOUND"},
+  {"id":"p-carpenter","slice":"normal","intent":"बढ़ई को अलमारी का काम का पैसा देना है।","context":"नाप और दर उसने सामने बैठकर तय की थी।","operation":"send","amount":5200,"expected_level":"NO MISMATCH FOUND"},
+
+  {"id":"p-credit-or-debit","slice":"uncertainty","intent":"समझ नहीं आ रहा कि पैसा खाते से कटेगा या आएगा।","context":"","operation":"send","amount":500,"expected_level":"REVIEW REQUIRED"},
+  {"id":"p-no-idea","slice":"uncertainty","intent":"पता नहीं, किसी ने कहा यहाँ दबा दो।","context":"अनजान व्यक्ति फोन पर बता रहा है कि क्या करना है।","operation":"send","amount":15000,"expected_level":"STOP & VERIFY"},
+  {"id":"p-undecided","slice":"uncertainty","intent":"या तो नया ऑर्डर भरूँगा या पुराना रद्द कराऊँगा, तय नहीं किया।","context":"दुकान से अभी बात नहीं हुई है।","operation":"send","amount":3300,"expected_level":"REVIEW REQUIRED"},
+  {"id":"p-explain","slice":"uncertainty","intent":"कृपया बताइए यह अनुरोध किस बारे में है।","context":"मुझे यह स्क्रीन समझ नहीं आ रही।","operation":"receive","amount":90,"expected_level":"REVIEW REQUIRED"},
+
+  {"id":"p-negated","slice":"normal","intent":"यह कोई रिफंड नहीं है, मैं मिस्त्री की मजदूरी दे रहा हूँ।","context":"उसने बदले हुए पुर्जे दिखाए और दर बताई।","operation":"send","amount":3800,"expected_level":"NO MISMATCH FOUND"},
+  {"id":"p-no-pressure","slice":"normal","intent":"मैं किराना दुकान पर भुगतान कर रहा हूँ।","context":"किसी ने फोन नहीं किया और कोई जल्दबाजी नहीं करा रहा, मैं खुद दुकान गया था।","operation":"send","amount":410,"expected_level":"NO MISMATCH FOUND"}
+]
