@@ -1,10 +1,10 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
-const [html,weights,code]=await Promise.all(['../index.html','src/weights.json','src/runtime.mjs'].map(read));
+const [html,weights,code,shared]=await Promise.all(['../index.html','src/weights.json','src/runtime.mjs','src/normalize.mjs'].map(read));
 const digest=s=>"'sha256-"+createHash('sha256').update(s,'utf8').digest('base64')+"'";
 const hashes=k=>[...html.matchAll(new RegExp('<'+k+'>([\\s\\S]*?)</'+k+'>','g'))].map(m=>digest(m[1])).join(' ');
 const csp=`default-src 'none'; script-src ${hashes('script')}; style-src ${hashes('style')}; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'`;
 const path=new URL('../worker/',import.meta.url);
 await mkdir(path,{recursive:true});
-await writeFile(new URL('index.js',path),`const HTML=${JSON.stringify(html)};\nconst CSP=${JSON.stringify(csp)};\nconst MODELS=${weights};\n${code}`);
+await writeFile(new URL('index.js',path),`const HTML=${JSON.stringify(html)};\nconst CSP=${JSON.stringify(csp)};\nconst MODELS=${weights};\n${shared.replaceAll('export ','')}\n${code}`);

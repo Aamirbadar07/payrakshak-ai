@@ -45,17 +45,16 @@ function classify(model, text) {
   const best=p.indexOf(Math.max(...p));
   return [model.labels[best],p[best]];
 }
-const folded = s => s.trim().toLowerCase().replaceAll('ß','ss').replaceAll('ς','σ');
 function analyze(d) {
-  const [i,p] = d.intent.trim() ? classify(MODELS.intent,d.intent.trim()) : ['unclear',0];
+  const [i,p] = trim(d.intent) ? classify(MODELS.intent,trim(d.intent)) : ['unclear',0];
   const intent = p<.52 ? 'unclear' : i;
-  const [c,q] = d.context.trim() ? classify(MODELS.context,d.context.trim()) : ['unknown',0];
+  const [c,q] = trim(d.context) ? classify(MODELS.context,trim(d.context)) : ['unknown',0];
   const context=q<.62?'unknown':c;
   const flags=[];
   const add=(type,text)=>flags.push({type,text});
   if ((intent==='send'||intent==='receive') && intent!==d.operation) add('mismatch',`Your stated intent is to ${intent} money, but this simulated operation will ${d.operation} money.`);
   if (context==='concern') add('pressure','The context resembles a potentially manipulative or suspicious financial request.');
-  if (d.expected.trim() && d.recipient.trim() && folded(d.expected)!==folded(d.recipient)) add('recipient','The expected and displayed recipient names differ; verify independently.');
+  if (trim(d.expected) && trim(d.recipient) && fold(d.expected)!==fold(d.recipient)) add('recipient','The expected and displayed recipient names differ; verify independently.');
   if (intent==='unclear') add('unclear','The model could not establish your payment intention confidently.');
   if (context==='unknown') add('context','There is not enough reliable context to assess the circumstances.');
   const high=flags.some(f=>f.type==='mismatch'||f.type==='pressure');
@@ -78,7 +77,7 @@ async function readJSON(request) {
   const MAX=18000;
   if (Number(request.headers.get('content-length'))>MAX) throw {status:413,text:'Scenario is too large.'};
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||'')) throw {status:415,text:'Send a JSON scenario.'};
-  if (!request.body) throw {status:400,text:'Enter a simulated scenario.'};
+  if (!request.body) throw {status:400,text:'Enter a valid JSON scenario.'};
   const reader=request.body.getReader();
   let size=0, raw='';
   const decoder=new TextDecoder('utf-8',{fatal:true});
@@ -103,11 +102,11 @@ function input(d) {
   for(const [key,max] of [['intent',2000],['context',2000],['recipient',90],['expected',90]]) {
     const value=d[key]??'';
     if(typeof value!=='string' || value.length>max) throw {status:400,text:'Keep text fields within their character limits.'};
-    out[key]=value.trim();
+    out[key]=trim(value);
   }
   if(!out.intent) throw {status:400,text:'Describe what you intend to do.'};
   if(!['send','receive'].includes(d.operation)) throw {status:400,text:'Choose a simulated payment direction.'};
-  const amount=(typeof d.amount==='number'||(typeof d.amount==='string' && /^\d+(?:\.\d{1,2})?$/.test(d.amount.trim())))?Number(d.amount):NaN;
+  const amount=(typeof d.amount==='number'||(typeof d.amount==='string' && /^\d+(?:\.\d{1,2})?$/.test(trim(d.amount))))?Number(d.amount):NaN;
   if(!Number.isFinite(amount)||amount<1||amount>1000000||Math.abs(amount*100-Math.round(amount*100))>1e-6) throw {status:400,text:'Enter an amount from ₹1 to ₹10,00,000 with up to two decimal places.'};
   return {...out,operation:d.operation,amount};
 }

@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from intent_model import CONTEXT, INTENT, analyze
+from normalize import trim
 
 BASE = Path(__file__).resolve().parent
 MAX_BODY_BYTES = 18_000
@@ -51,7 +52,7 @@ def parse_scenario(data: object) -> dict:
             value = ""
         if not isinstance(value, str) or len(value.encode("utf-16-le", errors="surrogatepass")) // 2 > maximum:
             raise InvalidScenario("Keep text fields within their character limits.")
-        values[key] = value.strip()
+        values[key] = trim(value)
 
     if not values["intent"]:
         raise InvalidScenario("Describe what you intend to do.")

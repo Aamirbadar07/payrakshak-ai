@@ -1,4 +1,5 @@
 """Local ML prototype: intent + context classification, deterministic reconciliation."""
+from normalize import fold, trim
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import FeatureUnion, Pipeline
@@ -35,8 +36,12 @@ def classify(model, text):
     return str(model.classes_[i]), float(p[i])
 
 def analyze(intent, context, operation, amount, recipient='', expected=''):
-    intent=intent.strip()
-    context=context.strip()
+    # Normalise every text input, not just two of them: analyze() is called
+    # directly by demo_cli/export-model as well as through app.py.
+    intent=trim(intent)
+    context=trim(context)
+    recipient=trim(recipient)
+    expected=trim(expected)
     predicted,confidence=classify(intent_model,intent) if intent else ('unclear',0.0)
     if confidence < .52: predicted='unclear'
     label,cp=classify(context_model,context) if context else ('unknown',0.0)
@@ -46,7 +51,7 @@ def analyze(intent, context, operation, amount, recipient='', expected=''):
         flags.append({'type':'mismatch','text':f'Your stated intent is to {predicted} money, but this simulated operation will {operation} money.'})
     if label=='concern':
         flags.append({'type':'pressure','text':'The context resembles a potentially manipulative or suspicious financial request.'})
-    if expected.strip() and recipient.strip() and expected.strip().casefold()!=recipient.strip().casefold():
+    if expected and recipient and fold(expected)!=fold(recipient):
         flags.append({'type':'recipient','text':'The expected and displayed recipient names differ; verify independently.'})
     if predicted=='unclear':
         flags.append({'type':'unclear','text':'The model could not establish your payment intention confidently.'})

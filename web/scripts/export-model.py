@@ -27,6 +27,16 @@ fixtures=[
     ('  Pay   the bill  ', '   vendor  ', 'send', 77, '', ''),
     ('???', '🧾', 'receive', 10, '', ''),
 ]
+# Adversarial normalisation cases. Python str.strip()/casefold() and JS
+# trim()/toLowerCase() disagree on these; they are fixtures so the shared
+# normalize contract cannot silently regress.
+for ws in ('\x1c','\x1d','\x1e','\x1f','\x85','\xa0','\u2028','\u3000','\ufeff','\v','\f'):
+    fixtures.append((f'{ws}I want to pay the shop{ws}', 'I checked the invoice from the store', 'send', 100, f'{ws}Demo Store{ws}', 'Demo Store'))
+    fixtures.append(('I want to pay the shop', f'{ws}', 'send', 100, '', ''))
+for a, b in (('Stra\u00dfe','STRASSE'), ('\ufb01le','file'), ('\u1e9b','\u1e61'), ('\u0130stanbul','istanbul'),
+             ('\u03a3\u039f\u03a6\u039f\u03a3','\u03c3\u03bf\u03c6\u03bf\u03c2'), ('cafe\u0301','caf\u00e9')):
+    fixtures.append(('I am paying a familiar supplier', 'I checked the invoice from the store', 'send', 100, a, b))
+
 rng=random.Random(17)
 intents=[x for group in INTENT.values() for x in group]
 contexts=[x for group in CONTEXT.values() for x in group]
