@@ -5,7 +5,6 @@
  */
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {pathToFileURL} from 'node:url';
 
 const site = new URL('../../site/', import.meta.url);
 const page = await readFile(new URL('index.html', site), 'utf8');
@@ -23,7 +22,11 @@ globalThis.fetch = async () => {
   return new Response('upstream');
 };
 
-await import(pathToFileURL(new URL('app.js', site).pathname).href);
+// `site` is already a file:// URL, so resolve against it directly. Going via
+// .pathname and pathToFileURL() round-trips through a platform-specific path
+// and breaks on Windows, where the pathname starts /C:/ and the drive letter
+// is then prepended a second time.
+await import(new URL('app.js', site).href);
 
 const scenario = {
   intent: 'I am expecting a refund of 5000 rupees.',
