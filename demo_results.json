@@ -1,0 +1,179 @@
+[
+  {
+    "case": "Refund mismatch",
+    "input": {
+      "intent": "I am expecting a refund of 5000 rupees.",
+      "context": "A person says I must pay a fee before my refund can be released.",
+      "operation": "send",
+      "amount": 5000,
+      "recipient": "Demo merchant",
+      "expected": ""
+    },
+    "output": {
+      "intent": "receive",
+      "confidence": 84,
+      "context": "concern",
+      "context_confidence": 84,
+      "operation": "send",
+      "amount": 5000,
+      "recipient": "Demo merchant",
+      "level": "STOP & VERIFY",
+      "flags": [
+        {
+          "type": "mismatch",
+          "text": "Your stated intent is to receive money, but this simulated operation will send money."
+        },
+        {
+          "type": "pressure",
+          "text": "The context resembles a potentially manipulative or suspicious financial request."
+        }
+      ],
+      "advice": "Do not continue until you have independently verified the request and purpose.",
+      "training_examples": 152
+    }
+  },
+  {
+    "case": "Suspicious pressure",
+    "input": {
+      "intent": "I need to send some money.",
+      "context": "An unknown caller is threatening me and demanding that I transfer money immediately.",
+      "operation": "send",
+      "amount": 20000,
+      "recipient": "Demo recipient",
+      "expected": ""
+    },
+    "output": {
+      "intent": "send",
+      "confidence": 82,
+      "context": "concern",
+      "context_confidence": 95,
+      "operation": "send",
+      "amount": 20000,
+      "recipient": "Demo recipient",
+      "level": "STOP & VERIFY",
+      "flags": [
+        {
+          "type": "pressure",
+          "text": "The context resembles a potentially manipulative or suspicious financial request."
+        }
+      ],
+      "advice": "Do not continue until you have independently verified the request and purpose.",
+      "training_examples": 152
+    }
+  },
+  {
+    "case": "Incorrect recipient",
+    "input": {
+      "intent": "I want to pay my plumber for the repair.",
+      "context": "I confirmed the repair amount in person.",
+      "operation": "send",
+      "amount": 2500,
+      "recipient": "Amit Sharma",
+      "expected": "Raj Kumar"
+    },
+    "output": {
+      "intent": "send",
+      "confidence": 95,
+      "context": "ordinary",
+      "context_confidence": 86,
+      "operation": "send",
+      "amount": 2500,
+      "recipient": "Amit Sharma",
+      "level": "REVIEW REQUIRED",
+      "flags": [
+        {
+          "type": "recipient",
+          "text": "The expected and displayed recipient names differ; verify independently."
+        }
+      ],
+      "advice": "Pause and confirm the details through a trusted source.",
+      "training_examples": 152
+    }
+  },
+  {
+    "case": "Routine payment",
+    "input": {
+      "intent": "I want to pay for groceries at my shop.",
+      "context": "This is my regular grocery merchant and I verified the bill.",
+      "operation": "send",
+      "amount": 350,
+      "recipient": "Demo Grocery",
+      "expected": "Demo Grocery"
+    },
+    "output": {
+      "intent": "send",
+      "confidence": 94,
+      "context": "ordinary",
+      "context_confidence": 94,
+      "operation": "send",
+      "amount": 350,
+      "recipient": "Demo Grocery",
+      "level": "NO MISMATCH FOUND",
+      "flags": [],
+      "advice": "Review the amount and recipient yourself. No mismatch found is not a safety guarantee.",
+      "training_examples": 152
+    }
+  },
+  {
+    "case": "Hinglish refund",
+    "input": {
+      "intent": "Mujhe refund ke paise wapas chahiye.",
+      "context": "Unknown caller refund ke liye fees maang raha hai.",
+      "operation": "send",
+      "amount": 8000,
+      "recipient": "Demo merchant",
+      "expected": ""
+    },
+    "output": {
+      "intent": "receive",
+      "confidence": 94,
+      "context": "concern",
+      "context_confidence": 93,
+      "operation": "send",
+      "amount": 8000,
+      "recipient": "Demo merchant",
+      "level": "STOP & VERIFY",
+      "flags": [
+        {
+          "type": "mismatch",
+          "text": "Your stated intent is to receive money, but this simulated operation will send money."
+        },
+        {
+          "type": "pressure",
+          "text": "The context resembles a potentially manipulative or suspicious financial request."
+        }
+      ],
+      "advice": "Do not continue until you have independently verified the request and purpose.",
+      "training_examples": 152
+    }
+  },
+  {
+    "case": "New free-text input",
+    "input": {
+      "intent": "The shopkeeper will reimburse my cancelled purchase.",
+      "context": "I checked the cancellation directly with the shop.",
+      "operation": "send",
+      "amount": 1250,
+      "recipient": "Fictional Store",
+      "expected": ""
+    },
+    "output": {
+      "intent": "receive",
+      "confidence": 81,
+      "context": "ordinary",
+      "context_confidence": 88,
+      "operation": "send",
+      "amount": 1250,
+      "recipient": "Fictional Store",
+      "level": "STOP & VERIFY",
+      "flags": [
+        {
+          "type": "mismatch",
+          "text": "Your stated intent is to receive money, but this simulated operation will send money."
+        }
+      ],
+      "advice": "Do not continue until you have independently verified the request and purpose.",
+      "training_examples": 152
+    }
+  }
+]
