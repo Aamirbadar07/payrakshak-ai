@@ -3,3 +3,12 @@ __pycache__/
 *.pyc
 .env
 .DS_Store
+.env.*
+!.env.example
+.pytest_cache/
+node_modules/
+playwright-report/
+test-results/
+web/src/weights.json
+web/tests/parity.json
+web/worker/index.js

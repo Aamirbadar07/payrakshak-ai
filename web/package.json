@@ -1,0 +1,11 @@
+{
+  "name": "payrakshak-ai-worker",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/assemble.mjs",
+    "dev": "node scripts/preview.mjs",
+    "test": "node --test tests/worker.test.mjs"
+  }
+}
